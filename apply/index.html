@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admission Enquiry</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; }
+  body { background:#F8F7FF; min-height:100vh; padding:0 0 40px; color:#0F0E17; }
+  .hdr { background:#5B4FE8; padding:28px 20px 24px; text-align:center; }
+  .logo { width:72px; height:72px; border-radius:20px; object-fit:cover; margin:0 auto 12px; display:block; background:#fff; }
+  .hdr h1 { color:#fff; font-size:22px; font-weight:800; }
+  .hdr p { color:rgba(255,255,255,0.65); font-size:13px; margin-top:4px; }
+  .card { background:#fff; border:1px solid #EAE8FF; border-radius:20px; padding:22px; margin:18px 16px 0; max-width:480px; box-shadow:0 6px 24px rgba(91,79,232,0.08); }
+  @media (min-width:520px) { .card { margin-left:auto; margin-right:auto; } }
+  label { display:block; font-size:11px; font-weight:700; color:#9490C0; letter-spacing:1px; text-transform:uppercase; margin:14px 0 6px; }
+  input, select, textarea { width:100%; border:1px solid #EAE8FF; border-radius:12px; background:#F8F7FF; padding:13px 14px; font-size:15px; color:#0F0E17; outline:none; }
+  input:focus, select:focus, textarea:focus { border-color:#5B4FE8; }
+  textarea { min-height:80px; resize:vertical; }
+  button { width:100%; background:#5B4FE8; color:#fff; border:none; border-radius:14px; padding:15px; font-size:16px; font-weight:800; margin-top:20px; cursor:pointer; }
+  button:disabled { opacity:0.6; }
+  .ok { text-align:center; padding:60px 20px; display:none; }
+  .ok .tick { width:72px; height:72px; border-radius:50%; background:#D1FAE5; color:#059669; font-size:34px; font-weight:900; line-height:72px; margin:0 auto 18px; }
+  .ok h2 { font-size:20px; font-weight:800; margin-bottom:8px; }
+  .ok p { font-size:14px; color:#9490C0; line-height:20px; }
+  .foot { text-align:center; color:#C4B5FD; font-size:11px; font-weight:600; margin-top:28px; }
+  .err { background:#FEF2F2; border:1px solid #FECACA; color:#DC2626; border-radius:12px; padding:12px; font-size:13px; margin-top:14px; display:none; }
+  .loading { text-align:center; padding:80px 20px; color:#9490C0; font-size:14px; }
+</style>
+</head>
+<body>
+  <div id="loading" class="loading">Loading academy...</div>
+
+  <div id="app" style="display:none">
+    <div class="hdr">
+      <img id="logo" class="logo" style="display:none" alt="" />
+      <h1 id="acaName"></h1>
+      <p id="acaSub"></p>
+    </div>
+    <form id="form" class="card">
+      <label>Student Name *</label>
+      <input id="name" required maxlength="80" placeholder="Child's full name" />
+      <label>Parent Phone (10 digits) *</label>
+      <input id="phone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="9876543210" />
+      <label>Sport Interested In</label>
+      <div id="sportWrap"></div>
+      <label>Message (optional)</label>
+      <textarea id="message" maxlength="500" placeholder="Child's age, preferred timing, any questions..."></textarea>
+      <div id="err" class="err"></div>
+      <button id="submitBtn" type="submit">Submit Enquiry</button>
+    </form>
+  </div>
+
+  <div id="done" class="ok">
+    <div class="tick">&#10003;</div>
+    <h2>Thank you!</h2>
+    <p id="doneMsg">Your admission enquiry has been sent.<br/>The academy will contact you shortly.</p>
+  </div>
+
+  <div class="foot">Powered by SPORVO</div>
+
+<script>
+  var API = "https://ligyxnmsuyylzaoobozu.supabase.co/functions/v1/admission-form";
+  var slug = new URLSearchParams(location.search).get("a") || "";
+
+  function show(id) { document.getElementById(id).style.display = "block"; }
+  function hide(id) { document.getElementById(id).style.display = "none"; }
+
+  if (!slug) {
+    document.getElementById("loading").textContent = "Invalid admission link.";
+  } else {
+    fetch(API + "?a=" + encodeURIComponent(slug))
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (!res.ok) throw new Error(res.d.error || "Academy not found");
+        var a = res.d;
+        document.title = a.name + " - Admission";
+        document.getElementById("acaName").textContent = a.name;
+        document.getElementById("acaSub").textContent = (a.city ? a.city + " · " : "") + "Admission Enquiry";
+        if (a.logo_url) {
+          var img = document.getElementById("logo");
+          img.src = a.logo_url;
+          img.style.display = "block";
+        }
+        var wrap = document.getElementById("sportWrap");
+        if (a.sports && a.sports.length) {
+          var sel = document.createElement("select");
+          sel.id = "sport";
+          sel.innerHTML = '<option value="">Select a sport</option>' +
+            a.sports.map(function (s) {
+              var t = document.createElement("option");
+              t.value = s; t.textContent = s;
+              return t.outerHTML;
+            }).join("");
+          wrap.appendChild(sel);
+        } else {
+          var inp = document.createElement("input");
+          inp.id = "sport";
+          inp.placeholder = "e.g. Taekwondo, Cricket";
+          wrap.appendChild(inp);
+        }
+        hide("loading");
+        show("app");
+      })
+      .catch(function (e) {
+        document.getElementById("loading").textContent = e.message || "Could not load this academy.";
+      });
+  }
+
+  document.getElementById("form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var btn = document.getElementById("submitBtn");
+    var err = document.getElementById("err");
+    err.style.display = "none";
+
+    var phone = document.getElementById("phone").value.replace(/\D/g, "");
+    if (!/^[0-9]{10}$/.test(phone)) {
+      err.textContent = "Please enter a valid 10-digit phone number.";
+      err.style.display = "block";
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "Submitting...";
+
+    fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        slug: slug,
+        name: document.getElementById("name").value,
+        phone: phone,
+        sport: document.getElementById("sport") ? document.getElementById("sport").value : "",
+        message: document.getElementById("message").value,
+      }),
+    })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (!res.ok) throw new Error(res.d.error || "Could not submit. Please try again.");
+        document.getElementById("doneMsg").innerHTML =
+          "Your admission enquiry has been sent to <b>" + (res.d.academy || "the academy") + "</b>.<br/>They will contact you on your phone number shortly.";
+        hide("app");
+        show("done");
+        window.scrollTo(0, 0);
+      })
+      .catch(function (e) {
+        err.textContent = e.message;
+        err.style.display = "block";
+        btn.disabled = false;
+        btn.textContent = "Submit Enquiry";
+      });
+  });
+</script>
+</body>
+</html>
