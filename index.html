@@ -3,51 +3,233 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Sporvo — Sports Academy Management App</title>
+<title>Sporvo — Run Your Sports Academy Like a Pro</title>
 <meta name="description" content="Sporvo helps sports academies in India manage students, attendance, fees, coaches and parent communication — all from one app." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; }
-  body { background:#F8F7FF; color:#0F0E17; min-height:100vh; }
-  .hero { background:#5B4FE8; text-align:center; padding:72px 24px 64px; }
-  .hero .brand { color:#fff; font-size:40px; font-weight:900; letter-spacing:2px; }
-  .hero .tag { color:rgba(255,255,255,0.75); font-size:17px; margin-top:12px; line-height:24px; }
-  .wrap { max-width:640px; margin:0 auto; padding:0 20px; }
-  .cards { margin-top:-32px; display:grid; gap:12px; }
-  @media (min-width:560px) { .cards { grid-template-columns:1fr 1fr; } }
-  .card { background:#fff; border:1px solid #EAE8FF; border-radius:18px; padding:20px; box-shadow:0 6px 24px rgba(91,79,232,0.08); }
-  .card h3 { font-size:15px; font-weight:800; margin-bottom:6px; }
-  .card p { font-size:13px; color:#6B6690; line-height:19px; }
-  .cta { text-align:center; margin:40px 0 8px; }
-  .cta .badge { display:inline-block; background:#0F0E17; color:#fff; border-radius:14px; padding:14px 26px; font-size:15px; font-weight:700; }
-  .cta p { color:#9490C0; font-size:13px; margin-top:10px; }
-  .foot { text-align:center; padding:36px 20px 28px; color:#9490C0; font-size:12px; line-height:20px; }
-  .foot a { color:#5B4FE8; text-decoration:none; font-weight:600; }
+  :root {
+    --purple: #5B4FE8;
+    --purple-deep: #3F35B8;
+    --ink: #0F0E17;
+    --navy: #171331;
+    --orange: #F97316;
+    --green: #10B981;
+    --bg: #F8F7FF;
+    --line: #EAE8FF;
+    --muted: #8B87B3;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Manrope',-apple-system,sans-serif; background:var(--bg); color:var(--ink); overflow-x:hidden; }
+  .display { font-family:'Anton',sans-serif; font-weight:400; letter-spacing:0.5px; }
+
+  /* ── NAV ── */
+  .nav { position:sticky; top:0; z-index:50; background:rgba(15,14,23,0.92); backdrop-filter:blur(8px); }
+  .nav-in { max-width:1080px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; }
+  .wordmark { color:#fff; font-family:'Anton',sans-serif; font-size:22px; letter-spacing:2px; font-style:italic; text-decoration:none; }
+  .wordmark span { color:var(--orange); }
+  .nav a.cta { background:var(--orange); color:#fff; font-weight:800; font-size:13px; padding:9px 18px; border-radius:10px; text-decoration:none; }
+
+  /* ── HERO ── */
+  .hero { position:relative; background:linear-gradient(135deg, var(--purple-deep) 0%, var(--purple) 55%, #7C3AED 100%); color:#fff; overflow:hidden; }
+  .hero::after { content:""; position:absolute; left:0; right:0; bottom:-1px; height:80px; background:var(--bg); clip-path:polygon(0 100%, 100% 100%, 100% 0); }
+  .pitch { position:absolute; inset:0; opacity:0.10; pointer-events:none; }
+  .hero-in { position:relative; max-width:1080px; margin:0 auto; padding:64px 20px 140px; display:grid; gap:44px; align-items:center; }
+  @media (min-width:880px) { .hero-in { grid-template-columns:1.15fr 0.85fr; padding-top:80px; } }
+  .kicker { display:inline-block; background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.22); border-radius:999px; padding:7px 16px; font-size:12px; font-weight:800; letter-spacing:2px; text-transform:uppercase; margin-bottom:22px; }
+  .kicker b { color:#FDBA74; }
+  h1 { font-family:'Anton',sans-serif; font-weight:400; font-size:clamp(42px, 7vw, 72px); line-height:1.02; text-transform:uppercase; letter-spacing:1px; }
+  h1 .accent { color:#FDBA74; }
+  .hero p.sub { margin-top:18px; font-size:17px; line-height:26px; color:rgba(255,255,255,0.85); max-width:480px; }
+  .hero-ctas { margin-top:30px; display:flex; gap:12px; flex-wrap:wrap; }
+  .btn-dark { background:var(--ink); color:#fff; font-weight:800; font-size:15px; padding:15px 24px; border-radius:14px; text-decoration:none; }
+  .btn-ghost { background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.25); color:#fff; font-weight:800; font-size:15px; padding:15px 24px; border-radius:14px; text-decoration:none; }
+  .hero-ticks { margin-top:26px; display:flex; gap:18px; flex-wrap:wrap; font-size:13px; font-weight:700; color:rgba(255,255,255,0.8); }
+  .hero-ticks span::before { content:"✓"; color:#6EE7B7; margin-right:6px; font-weight:900; }
+
+  /* Phone mockup */
+  .phone-wrap { display:flex; justify-content:center; }
+  .phone { width:270px; background:var(--ink); border-radius:36px; padding:10px; box-shadow:0 40px 80px rgba(15,14,23,0.45), 0 0 0 1px rgba(255,255,255,0.15); transform:rotate(3deg); }
+  .screen { background:var(--bg); border-radius:28px; overflow:hidden; }
+  .scr-hdr { background:var(--purple); padding:18px 16px 14px; }
+  .scr-hdr .hi { color:rgba(255,255,255,0.55); font-size:9px; font-weight:700; letter-spacing:1px; }
+  .scr-hdr .nm { color:#fff; font-size:15px; font-weight:800; margin-top:2px; }
+  .scr-stats { display:flex; background:rgba(255,255,255,0.14); border-radius:10px; margin-top:12px; padding:8px 4px; }
+  .scr-stats div { flex:1; text-align:center; }
+  .scr-stats b { display:block; color:#fff; font-size:13px; }
+  .scr-stats i { font-style:normal; color:rgba(255,255,255,0.55); font-size:7.5px; font-weight:700; letter-spacing:0.5px; }
+  .scr-body { padding:10px; display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .tile { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 8px; text-align:center; }
+  .tile .ic { width:26px; height:26px; border-radius:8px; margin:0 auto 6px; display:flex; align-items:center; justify-content:center; font-size:8px; font-weight:900; color:#fff; }
+  .tile span { font-size:9px; font-weight:800; }
+  .scr-alert { grid-column:1 / -1; background:#fff; border:1px solid var(--line); border-left:3px solid var(--green); border-radius:10px; padding:8px 10px; font-size:8.5px; font-weight:700; color:#3D3A5C; }
+  .scr-alert b { color:var(--green); }
+
+  /* ── SPORT CHIPS ── */
+  .sports { max-width:1080px; margin:0 auto; padding:34px 20px 8px; text-align:center; }
+  .sports h4 { font-size:11px; font-weight:800; letter-spacing:2.5px; color:var(--muted); text-transform:uppercase; margin-bottom:16px; }
+  .chiprow { display:flex; flex-wrap:wrap; gap:9px; justify-content:center; }
+  .chip { background:#fff; border:1px solid var(--line); border-radius:999px; padding:8px 16px; font-size:13px; font-weight:700; color:#3D3A5C; }
+
+  /* ── FEATURES ── */
+  .section { max-width:1080px; margin:0 auto; padding:64px 20px 8px; }
+  .sec-head { text-align:center; max-width:560px; margin:0 auto 40px; }
+  .sec-head h2 { font-family:'Anton',sans-serif; font-weight:400; font-size:clamp(28px,4.5vw,40px); text-transform:uppercase; letter-spacing:1px; }
+  .sec-head h2 em { color:var(--purple); font-style:normal; }
+  .sec-head p { margin-top:10px; color:var(--muted); font-size:15px; line-height:23px; }
+  .grid { display:grid; gap:14px; }
+  @media (min-width:680px) { .grid { grid-template-columns:repeat(3, 1fr); } }
+  .feat { background:#fff; border:1px solid var(--line); border-radius:20px; padding:24px; box-shadow:0 6px 24px rgba(91,79,232,0.06); }
+  .feat .fic { width:46px; height:46px; border-radius:14px; display:flex; align-items:center; justify-content:center; margin-bottom:16px; }
+  .feat h3 { font-size:16px; font-weight:800; margin-bottom:7px; }
+  .feat p { font-size:13.5px; color:#6B6690; line-height:20px; }
+  .feat svg { width:22px; height:22px; stroke:#fff; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+
+  /* ── STEPS ── */
+  .steps { display:grid; gap:14px; margin-top:8px; }
+  @media (min-width:680px) { .steps { grid-template-columns:repeat(3,1fr); } }
+  .step { background:#fff; border:1px solid var(--line); border-radius:20px; padding:24px; position:relative; }
+  .step .num { font-family:'Anton',sans-serif; font-size:44px; color:var(--line); position:absolute; top:14px; right:20px; }
+  .step h3 { font-size:16px; font-weight:800; margin-bottom:7px; }
+  .step p { font-size:13.5px; color:#6B6690; line-height:20px; }
+
+  /* ── CTA BAND ── */
+  .band { margin-top:72px; background:var(--navy); color:#fff; clip-path:polygon(0 28px, 100% 0, 100% 100%, 0 100%); }
+  .band-in { max-width:1080px; margin:0 auto; padding:84px 20px 64px; text-align:center; }
+  .band h2 { font-family:'Anton',sans-serif; font-weight:400; font-size:clamp(30px,5vw,48px); text-transform:uppercase; letter-spacing:1px; }
+  .band h2 span { color:var(--orange); }
+  .band p { color:rgba(255,255,255,0.65); margin-top:12px; font-size:15px; }
+  .band .hero-ctas { justify-content:center; }
+  .band .btn-orange { background:var(--orange); color:#fff; font-weight:800; font-size:15px; padding:15px 26px; border-radius:14px; text-decoration:none; }
+
+  /* ── FOOTER ── */
+  .foot { background:var(--navy); color:var(--muted); }
+  .foot-in { max-width:1080px; margin:0 auto; padding:26px 20px 34px; display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; border-top:1px solid rgba(255,255,255,0.08); font-size:13px; }
+  .foot a { color:#B9B4E8; text-decoration:none; font-weight:700; margin-right:18px; }
 </style>
 </head>
 <body>
-  <div class="hero">
-    <div class="brand">SPORVO</div>
-    <div class="tag">Run your sports academy from your phone.<br/>Students, attendance, fees, coaches and parents — in one app.</div>
-  </div>
 
-  <div class="wrap">
-    <div class="cards">
-      <div class="card"><h3>Attendance in seconds</h3><p>Mark daily attendance batch-wise and alert parents of absences automatically.</p></div>
-      <div class="card"><h3>Collect fees on time</h3><p>Track dues, send WhatsApp payment reminders and share digital receipts.</p></div>
-      <div class="card"><h3>Parent app included</h3><p>Parents see attendance, fees, announcements and skill progress for their child.</p></div>
-      <div class="card"><h3>Online admissions</h3><p>Share your academy's admission link or QR code and receive enquiries directly in the app.</p></div>
+<nav class="nav">
+  <div class="nav-in">
+    <a class="wordmark" href="/">SPOR<span>VO</span></a>
+    <a class="cta" href="#get">Get the App</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <svg class="pitch" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
+    <g stroke="#fff" stroke-width="2" fill="none">
+      <circle cx="600" cy="300" r="120"/>
+      <line x1="600" y1="0" x2="600" y2="600"/>
+      <rect x="-40" y="150" width="240" height="300"/>
+      <rect x="1000" y="150" width="240" height="300"/>
+      <circle cx="600" cy="300" r="6" fill="#fff"/>
+      <path d="M200 300 a90 90 0 0 1 0 0.1"/>
+    </g>
+  </svg>
+  <div class="hero-in">
+    <div>
+      <div class="kicker">Made in India <b>·</b> For Sports Academies</div>
+      <h1>Run your academy<br/><span class="accent">like a pro.</span></h1>
+      <p class="sub">Students, attendance, fees, coaches, performance and parents — managed from one app, so you can stay on the ground, not in the register.</p>
+      <div class="hero-ctas">
+        <a class="btn-dark" href="#get" id="get-top">Coming Soon on Google Play</a>
+        <a class="btn-ghost" href="/privacy/">Privacy</a>
+      </div>
+      <div class="hero-ticks">
+        <span>Free plan</span><span>Parent app included</span><span>WhatsApp fee reminders</span>
+      </div>
     </div>
 
-    <div class="cta">
-      <span class="badge">Coming soon on Google Play</span>
-      <p>Free plan available. Built for Indian academies.</p>
+    <div class="phone-wrap">
+      <div class="phone"><div class="screen">
+        <div class="scr-hdr">
+          <div class="hi">GOOD EVENING</div>
+          <div class="nm">Champions Cricket Academy</div>
+          <div class="scr-stats">
+            <div><b>86</b><i>STUDENTS</i></div>
+            <div><b>79</b><i>PRESENT</i></div>
+            <div><b>92%</b><i>ATTENDANCE</i></div>
+          </div>
+        </div>
+        <div class="scr-body">
+          <div class="tile"><div class="ic" style="background:#5B4FE8">STU</div><span>Students</span></div>
+          <div class="tile"><div class="ic" style="background:#10B981">ATT</div><span>Attendance</span></div>
+          <div class="tile"><div class="ic" style="background:#F97316">FEE</div><span>Fees</span></div>
+          <div class="tile"><div class="ic" style="background:#7C3AED">PRF</div><span>Performance</span></div>
+          <div class="scr-alert"><b>Rs. 18,500 collected this month</b> — 3 fees due this week</div>
+        </div>
+      </div></div>
     </div>
   </div>
+</header>
 
+<div class="sports">
+  <h4>Built for every sport</h4>
+  <div class="chiprow">
+    <span class="chip">Cricket</span><span class="chip">Football</span><span class="chip">Taekwondo</span>
+    <span class="chip">Badminton</span><span class="chip">Swimming</span><span class="chip">Karate</span>
+    <span class="chip">Tennis</span><span class="chip">Basketball</span><span class="chip">Athletics</span>
+    <span class="chip">Skating</span><span class="chip">Chess</span><span class="chip">+ 30 more</span>
+  </div>
+</div>
+
+<section class="section">
+  <div class="sec-head">
+    <h2>Everything your academy needs. <em>Nothing it doesn't.</em></h2>
+    <p>Sporvo replaces the paper register, the Excel sheet and the WhatsApp chaos with one clean app.</p>
+  </div>
+  <div class="grid">
+    <div class="feat"><div class="fic" style="background:#10B981">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/><path d="M9 2h6"/></svg></div>
+      <h3>Attendance in seconds</h3><p>Mark the whole batch in one screen. Parents of absent students get notified automatically.</p></div>
+    <div class="feat"><div class="fic" style="background:#F97316">
+      <svg viewBox="0 0 24 24"><path d="M6 3h12M6 8h12M6 3c6 0 6 5 0 5c6 0 6 5 0 5l6 8"/></svg></div>
+      <h3>Collect fees on time</h3><p>Track dues, send WhatsApp payment reminders with your UPI ID, and share digital receipts.</p></div>
+    <div class="feat"><div class="fic" style="background:#5B4FE8">
+      <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <h3>Parent app included</h3><p>Parents see attendance, fees, announcements and their child's skill progress. No calls needed.</p></div>
+    <div class="feat"><div class="fic" style="background:#7C3AED">
+      <svg viewBox="0 0 24 24"><polygon points="12 2 15 8.5 22 9.3 17 14 18.5 21 12 17.5 5.5 21 7 14 2 9.3 9 8.5"/></svg></div>
+      <h3>Performance ratings</h3><p>Rate sport-specific skills, track height and weight, and share progress cards on WhatsApp.</p></div>
+    <div class="feat"><div class="fic" style="background:#EC4899">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></div>
+      <h3>Online admissions</h3><p>Share your academy's link or print the QR code — enquiries land directly in your app.</p></div>
+    <div class="feat"><div class="fic" style="background:#059669">
+      <svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 20V10"/><path d="M12 20V4"/><path d="M18 20v-8"/></svg></div>
+      <h3>Reports &amp; analytics</h3><p>Fee collection trends, attendance risk lists and grade distribution — exportable as PDF.</p></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="sec-head">
+    <h2>Up and running in <em>one evening</em></h2>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="num">01</div><h3>Add your students</h3><p>Type them in or paste your whole list from Excel — 80 students in two minutes.</p></div>
+    <div class="step"><div class="num">02</div><h3>Mark today's attendance</h3><p>One tap per student. Absence alerts go out to parents automatically.</p></div>
+    <div class="step"><div class="num">03</div><h3>Watch fees come in</h3><p>Sporvo tracks every due date and nudges parents on WhatsApp so you don't have to.</p></div>
+  </div>
+</section>
+
+<div class="band" id="get">
+  <div class="band-in">
+    <h2>Your academy. <span>Your rules.</span> One app.</h2>
+    <p>Launching soon on Google Play. Free plan for academies up to 10 students.</p>
+    <div class="hero-ctas" style="margin-top:26px">
+      <a class="btn-orange" href="mailto:ravinishad007@gmail.com?subject=Sporvo%20Early%20Access">Get Early Access</a>
+    </div>
+  </div>
   <div class="foot">
-    <a href="/privacy/">Privacy Policy</a><br/>
-    Contact: <a href="mailto:ravinishad007@gmail.com">ravinishad007@gmail.com</a><br/>
-    &copy; 2026 Sporvo
+    <div class="foot-in">
+      <div><a href="/privacy/">Privacy Policy</a><a href="mailto:ravinishad007@gmail.com">Contact</a></div>
+      <div>&copy; 2026 Sporvo &middot; sporvo.in</div>
+    </div>
   </div>
+</div>
+
 </body>
 </html>
