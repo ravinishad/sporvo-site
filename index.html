@@ -90,8 +90,9 @@
   /* ── STEPS ── */
   .steps { display:grid; gap:14px; margin-top:8px; }
   @media (min-width:680px) { .steps { grid-template-columns:repeat(3,1fr); } }
-  .step { background:#fff; border:1px solid var(--line); border-radius:20px; padding:24px; position:relative; }
-  .step .num { font-family:'Anton',sans-serif; font-size:44px; color:var(--line); position:absolute; top:14px; right:20px; }
+  .step { background:#fff; border:1px solid var(--line); border-radius:20px; padding:24px 78px 24px 24px; position:relative; }
+  .step .num { font-family:'Anton',sans-serif; font-size:44px; color:var(--line); position:absolute; top:14px; right:20px; z-index:0; }
+  .step h3, .step p { position:relative; z-index:1; }
   .step h3 { font-size:16px; font-weight:800; margin-bottom:7px; }
   .step p { font-size:13.5px; color:#6B6690; line-height:20px; }
 
