@@ -40,12 +40,29 @@
     <form id="form" class="card">
       <label>Student Name *</label>
       <input id="name" required maxlength="80" placeholder="Child's full name" />
+      <label>Parent / Guardian Name</label>
+      <input id="parent_name" maxlength="80" placeholder="Your full name" />
       <label>Parent Phone (10 digits) *</label>
       <input id="phone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="9876543210" />
       <label>Sport Interested In</label>
       <div id="sportWrap"></div>
+      <label>Child's Date of Birth</label>
+      <input id="dob" type="date" />
+      <label>Gender</label>
+      <select id="gender">
+        <option value="">Select</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+      </select>
+      <div style="display:flex; gap:10px">
+        <div style="flex:1"><label>Height (cm)</label><input id="height" inputmode="decimal" placeholder="e.g. 140" /></div>
+        <div style="flex:1"><label>Weight (kg)</label><input id="weight" inputmode="decimal" placeholder="e.g. 35" /></div>
+      </div>
+      <label>Address</label>
+      <input id="address" maxlength="200" placeholder="Area / locality" />
       <label>Message (optional)</label>
-      <textarea id="message" maxlength="500" placeholder="Child's age, preferred timing, any questions..."></textarea>
+      <textarea id="message" maxlength="500" placeholder="Preferred timing, any questions..."></textarea>
       <div id="err" class="err"></div>
       <button id="submitBtn" type="submit">Submit Enquiry</button>
     </form>
@@ -129,8 +146,14 @@
       body: JSON.stringify({
         slug: slug,
         name: document.getElementById("name").value,
+        parent_name: document.getElementById("parent_name").value,
         phone: phone,
         sport: document.getElementById("sport") ? document.getElementById("sport").value : "",
+        date_of_birth: document.getElementById("dob").value,
+        gender: document.getElementById("gender").value,
+        height_cm: document.getElementById("height").value,
+        weight_kg: document.getElementById("weight").value,
+        address: document.getElementById("address").value,
         message: document.getElementById("message").value,
       }),
     })
